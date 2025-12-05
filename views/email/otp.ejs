@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #f0f0f0;
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .greeting {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .otp-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .otp-label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .otp-code {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 10px;
+            color: #667eea;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .expiry-info {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        
+        .expiry-info p {
+            margin: 0;
+            color: #856404;
+            font-size: 14px;
+        }
+        
+        .expiry-info strong {
+            color: #664d03;
+        }
+        
+        .security-notice {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        
+        .security-notice p {
+            margin: 0;
+            color: #721c24;
+            font-size: 14px;
+        }
+        
+        .security-notice strong {
+            color: #491217;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+            transition: transform 0.2s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(102, 126, 234, 0.4);
+        }
+        
+        .help-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .help-section p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .footer p {
+            font-size: 13px;
+            color: #999;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        @media only screen and (max-width: 600px) {
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .otp-code {
+                font-size: 36px;
+                letter-spacing: 6px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔐 Verification Code</h1>
+            <p>Secure Authentication</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <div class="greeting">
+                Hello<% if (userName) { %>, <%= userName %><% } %>!
+            </div>
+            
+            <div class="message">
+                <% if (otpType === 'REGISTRATION') { %>
+                    Thank you for registering with us! To complete your registration and verify your account, please use the verification code below.
+                <% } else if (otpType === 'LOGIN') { %>
+                    We received a login attempt on your account. To complete the authentication process, please use the verification code below.
+                <% } else if (otpType === 'PASSWORD_RESET') { %>
+                    We received a request to reset your password. To proceed with the password reset, please use the verification code below.
+                <% } else { %>
+                    You have requested a verification code. Please use the code below to proceed.
+                <% } %>
+            </div>
+            
+            <!-- OTP Code -->
+            <div class="otp-container">
+                <div class="otp-label">Your Verification Code</div>
+                <div class="otp-code"><%= otpCode %></div>
+            </div>
+            
+            <!-- Expiry Info -->
+            <div class="expiry-info">
+                <p>
+                    <strong>⏰ Important:</strong> This code will expire in <strong><%= expiryMinutes %> minutes</strong>. 
+                    Please enter it as soon as possible.
+                </p>
+            </div>
+            
+            <!-- Security Notice -->
+            <div class="security-notice">
+                <p>
+                    <strong>🛡️ Security Notice:</strong> Never share this code with anyone. Our team will never ask for your verification code.
+                    If you didn't request this code, please ignore this email or contact our support team immediately.
+                </p>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="help-section">
+                <p><strong>Having trouble?</strong></p>
+                <p>
+                    If you're experiencing any issues with verification, please don't hesitate to contact our support team.
+                    We're here to help!
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; <%= new Date().getFullYear() %> <%= appName || 'Your App' %>. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Contact Support</a>
+            </div>
+            <p style="margin-top: 15px;">
+                This email was sent to <strong><%= recipient %></strong>
+            </p>
+            <p style="font-size: 11px; color: #bbb; margin-top: 10px;">
+                Please do not reply to this email. This mailbox is not monitored.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
